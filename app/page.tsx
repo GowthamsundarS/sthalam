@@ -47,7 +47,7 @@ export default function Home() {
         onCloseDossier={() => setDossierOpen(false)}
         onChangeDossierTab={setDossierTab}
       />
-//hey
+
       <main id="main">
         <StudioPrologue />
         <QuoteSection />

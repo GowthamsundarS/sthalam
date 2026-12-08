@@ -142,72 +142,134 @@ export const roomsJourney = {
   ] satisfies RoomItem[],
 };
 
-export interface CollectionItem {
-  id: string;
+export type StudioSpaceSlug = "shooting" | "podcast" | "makeup";
+
+export interface SpaceGalleryImage {
+  src: string;
   title: string;
-  /** [start, end) character range set in italic, like the reference layout. */
-  italic: [number, number];
-  bg: string;
-  image: string;
+  subtitle: string;
   alt: string;
-  bookLabel: string;
 }
 
-export const collections = {
-  eyebrow: "Our Collections",
-  items: [
-    {
-      id: "the-floor",
-      title: "The Floor",
-      italic: [4, 9],
-      bg: "#0d495e",
-      image: "/media/shooting-floor.webp",
-      alt: "Blacked-out shooting floor with a yellow cyclorama and overhead studio lights",
-      bookLabel: "Shooting Floor",
-    },
-    {
-      id: "terracotta",
-      title: "Terracotta",
-      italic: [5, 10],
-      bg: "#9a4632",
-      image: "/media/podcast-terracotta.webp",
-      alt: "Podcast studio with a warm terracotta arch backdrop and slate armchairs",
-      bookLabel: "Terracotta Arch Studio",
-    },
-    {
-      id: "cyan-relief",
-      title: "Cyan Relief",
-      italic: [5, 11],
-      bg: "#0f6b68",
-      image: "/media/podcast-textured.webp",
-      alt: "Textured architectural relief arch lit in cyan",
-      bookLabel: "Cyan Relief Bay",
-    },
-    {
-      id: "noir",
-      title: "Noir",
-      italic: [1, 4],
-      bg: "#241b22",
-      image: "/media/podcast-cyan.webp",
-      alt: "Podcast studio set with a matte black arch and crimson drapes",
-      bookLabel: "Noir & Crimson Set",
-    },
-    {
-      id: "prep-suite",
-      title: "Prep Suite",
-      italic: [5, 10],
-      bg: "#7b5a46",
-      image: "/media/changing-room.webp",
-      alt: "Illuminated vanity mirrors inside the private makeup and changing suite",
-      bookLabel: "Private Prep Suite",
-    },
-  ] satisfies CollectionItem[],
+export interface StudioSpace {
+  slug: StudioSpaceSlug;
+  title: string;
+  subtitle: string;
+  coverImage: string;
+  coverAlt: string;
+  description: string;
+  specs: string[];
+  gallery: SpaceGalleryImage[];
+}
+
+export const studioSpaces: StudioSpace[] = [
+  {
+    slug: "shooting",
+    title: "Shooting Sthalam",
+    subtitle: "COMMERCIAL CYCLORAMA AND LIGHTING STAGE",
+    coverImage: "/media/spaces/shooting/shooting-01.jpg",
+    coverAlt: "Shooting Sthalam blacked-out floor with yellow cyclorama backdrop and lighting modifiers",
+    description:
+      "A blacked-out cyclorama and backdrop floor wired for fashion lookbooks, product campaigns, and commercial video in Vazhakkala, Kochi. In-house Amaran RGB lights, Godox strobes, softboxes, and 30-minute generator backup are included.",
+    specs: [
+      "2 × Amaran 300C RGB lights + 2 × Godox QT600 flashes",
+      "Godox AD200 / SL200 / LC500R units included",
+      "Godox Octa 120, Octa 85, and Genie 105 Beautybox",
+      "Strip softboxes (35×160, 80×120, 60×90) & honeycomb snoot",
+      "Harrison Bahubali stand, beauty dish, Tyfy spotlight mount",
+      "Godox X2T Sony wireless trigger + 30-minute generator backup",
+    ],
+    gallery: [
+      {
+        src: "/media/spaces/shooting/shooting-01.jpg",
+        title: "Main Cyclorama",
+        subtitle: "BLACKED-OUT STAGE, OVERHEAD GRID & STROBES",
+        alt: "Shooting Sthalam blacked-out floor with yellow cyclorama backdrop and overhead grid lighting",
+      },
+    ],
+  },
+  {
+    slug: "podcast",
+    title: "Podcast Sthalam",
+    subtitle: "MULTI-CAM VIDEO PODCAST STUDIO",
+    coverImage: "/media/spaces/podcast/podcast-01.jpg",
+    coverAlt: "Podcast Sthalam terracotta ribbed arch backdrop with twin velvet armchairs and broadcast microphones",
+    description:
+      "A three-camera interview and video podcast studio with interchangeable architectural arch backdrops: warm terracotta timber, matte obsidian & crimson drapes, and textured cyan relief. Three Sony A7M3 cameras, four Rode PodMics, and Zoom PodTrak P8 recording assistance come included.",
+    specs: [
+      "3 × Sony A7M3 cameras on dedicated studio tripods",
+      "2 × Sony 55mm f/1.8, 2 × 85mm Batis, Sigma 24-70mm DG DN II",
+      "4 × Rode PodMic dynamic broadcast microphones",
+      "Zoom PodTrak P8 recorder with on-site operator assistance",
+      "2 × Nantu 450 RGB + 2 × KODAK V225 bi-colour softbox lights",
+      "Three distinct set backdrops: Terracotta, Noir & Crimson, Cyan Relief",
+    ],
+    gallery: [
+      {
+        src: "/media/spaces/podcast/podcast-01.jpg",
+        title: "Terracotta Arch",
+        subtitle: "TUNGSTEN HALO, RIBBED TIMBER & SLATE ARMCHAIRS",
+        alt: "Podcast Sthalam terracotta ribbed arch set with twin armchairs",
+      },
+      {
+        src: "/media/spaces/podcast/podcast-02.jpg",
+        title: "Noir & Crimson",
+        subtitle: "MATTE BLACK ARCH & CRIMSON VELVET DRAPES",
+        alt: "Podcast Sthalam matte black arch set with crimson drapes and armchairs",
+      },
+      {
+        src: "/media/spaces/podcast/podcast-03.jpg",
+        title: "Cyan Relief",
+        subtitle: "SCULPTED PLASTER ARCH WITH CYAN RIM LIGHT",
+        alt: "Podcast Sthalam sculpted relief arch set lit in cyan",
+      },
+    ],
+  },
+  {
+    slug: "makeup",
+    title: "Makeup Sthalam",
+    subtitle: "VANITY, HAIR AND WARDROBE SUITE",
+    coverImage: "/media/spaces/makeup/makeup-01.jpg",
+    coverAlt: "Makeup Sthalam private dressing suite with twin illuminated vanity mirrors and lounge sofa",
+    description:
+      "A private, air-conditioned hair, makeup, and wardrobe changing room right beside the shooting floor. Designed for calm artist prep between lighting changes without sharing main floor space.",
+    specs: [
+      "Twin illuminated vanity mirrors with balanced true-colour LEDs",
+      "Dual hydraulic styling chairs and wide counter workspace",
+      "Green velvet lounge seating for talent and crew",
+      "Full-height wall mirror and changing area",
+      "Air-conditioned suite with dedicated power outlets",
+      "Direct enclosed access straight onto the main shooting floor",
+    ],
+    gallery: [
+      {
+        src: "/media/spaces/makeup/makeup-01.jpg",
+        title: "Suite Overview",
+        subtitle: "TWIN VANITY MIRRORS & PRIVATE LOUNGE",
+        alt: "Makeup Sthalam private dressing room overview with illuminated mirrors and sofa",
+      },
+      {
+        src: "/media/spaces/makeup/makeup-02.jpg",
+        title: "Vanity Stations",
+        subtitle: "TRUE-COLOUR LED MIRRORS & STYLING CHAIRS",
+        alt: "Makeup Sthalam front view of illuminated vanity mirrors and dual styling chairs",
+      },
+    ],
+  },
+];
+
+export const studioReel = {
+  items: studioSpaces.map((s) => ({
+    slug: s.slug,
+    title: s.title,
+    subtitle: s.subtitle,
+    image: s.coverImage,
+    alt: s.coverAlt,
+  })),
 };
 
 export const quote = {
-  marquee: "Our Space · Your Vision · ",
-  text: "“What is possible in art becomes thinkable in life.”",
-  author: "Brian Eno",
+  text: "Every great story begins with a place. Sthalam is where yours takes shape: a clean, open studio floor, ready for your lights, your camera and your crew. No clutter, no compromise, just space to create without limits. Rent it for a shoot, a reel, a launch or a session, and walk out with something you're proud of. You bring the vision. We hold the floor.",
 };
 
 export const dossierTabs = [

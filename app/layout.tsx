@@ -1,5 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Anton,
+  Archivo,
+  Cormorant_Garamond,
+  Instrument_Sans,
+  Inter_Tight,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/data/content";
 import "./globals.css";
@@ -16,6 +24,27 @@ const sans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const inst = Instrument_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-inst",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const tight = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-tight",
   display: "swap",
 });
 
@@ -76,7 +105,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${archivo.variable} ${anton.variable}`}>
+    <html
+      lang="en"
+      className={`${serif.variable} ${sans.variable} ${inst.variable} ${mono.variable} ${tight.variable} ${archivo.variable} ${anton.variable}`}
+    >
       <body>
         <a className="skip" href="#main">
           Skip to content

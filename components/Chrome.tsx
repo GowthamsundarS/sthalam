@@ -153,11 +153,8 @@ export function Chrome({
               <a href="#story" onClick={onCloseDossier}>
                 02 Rooms
               </a>
-              <a href="#collections" onClick={onCloseDossier}>
-                03 Collections
-              </a>
               <a href="#book" onClick={onCloseDossier}>
-                04 Book
+                03 Book
               </a>
             </nav>
 

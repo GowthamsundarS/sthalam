@@ -3,8 +3,6 @@
 import { useState } from "react";
 import { Chrome, type DossierTabKey } from "@/components/Chrome";
 import { ClosingPlate } from "@/components/ClosingPlate";
-import { CollectionsScrollGallery } from "@/components/CollectionsScrollGallery";
-import { ParallaxPlate } from "@/components/ParallaxPlate";
 import { QuoteSection } from "@/components/QuoteSection";
 import { RoomsJourney } from "@/components/RoomsJourney";
 import { StudioPrologue } from "@/components/StudioPrologue";
@@ -52,11 +50,6 @@ export default function Home() {
         <StudioPrologue />
         <QuoteSection />
         <RoomsJourney />
-        <CollectionsScrollGallery />
-        <ParallaxPlate
-          src="/media/shooting-floor.webp"
-          alt="Sthalam blacked-out shooting floor with yellow cyclorama and studio lighting"
-        />
         <ClosingPlate />
       </main>
     </>

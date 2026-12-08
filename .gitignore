@@ -35,13 +35,12 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# raw source media and working files (not used by the site)
-.media-work/
-/IMG_*.jpg
-/vlcsnap-*.png
-/*.pdf
-/Sthalam_hero.mp4
+# large raw media (not used directly by the app)
 /sthalam_final.mp4
-
-# unused high-res export (kept locally)
-/public/media/hero-1080.mp4
+/Sthalam_hero.mp4
+/vlcsnap-*.png
+/.media-work/
+/Makeup sthalam/
+/Podcast Sthalam/
+/Shooting Sthalam/
+/*.pdf

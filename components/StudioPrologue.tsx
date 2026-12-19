@@ -5,15 +5,23 @@ import { useRef, useState } from "react";
 import { prologue, site, studioSpaces } from "@/data/content";
 
 export function StudioPrologue() {
-  const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const floor = studioSpaces[0];
 
   function playTour() {
-    dialog.current?.showModal();
-    void video.current?.play().catch(() => {
-      if (video.current?.error) setFailed(true);
+    const player = video.current;
+    if (!player || failed) return;
+    if (playing) {
+      player.pause();
+      setPlaying(false);
+      return;
+    }
+    setPlaying(true);
+    void player.play().catch(() => {
+      setPlaying(false);
+      if (player.error) setFailed(true);
     });
   }
 
@@ -24,21 +32,39 @@ export function StudioPrologue() {
         {site.location} &nbsp; · &nbsp; {site.hours}
       </a>
       <div className="logo-space" aria-hidden="true" />
-      <button className="tour" type="button" onClick={playTour} aria-haspopup="dialog" aria-label="Play studio tour">
+      <button
+        className={`tour${playing ? " is-playing" : ""}`}
+        type="button"
+        onClick={playTour}
+        aria-label={playing ? "Pause studio tour" : failed ? "Studio tour unavailable" : "Play studio tour"}
+      >
         <Image src={floor.coverImage} alt={floor.coverAlt} fill preload sizes="100vw" quality={85} />
-        <span className="tour-prompt">
-          <span className="play-icon" aria-hidden="true" />
-          Studio tour
+        <video
+          ref={video}
+          className="tour-video"
+          src={prologue.video}
+          poster={prologue.image}
+          aria-label={prologue.alt}
+          playsInline
+          preload="none"
+          onEnded={(e) => {
+            e.currentTarget.currentTime = 0;
+            setPlaying(false);
+          }}
+          onError={() => {
+            setFailed(true);
+            setPlaying(false);
+          }}
+        />
+        <span className="tour-prompt" aria-hidden="true">
+          {failed ? "Tour unavailable" : (
+            <>
+              <span className="play-icon" aria-hidden="true" />
+              Studio tour
+            </>
+          )}
         </span>
       </button>
-      <dialog ref={dialog} className="tour-dialog" aria-label="Sthalam studio tour" onClick={(e) => {
-        if (e.target === e.currentTarget) dialog.current?.close();
-      }} onClose={() => video.current?.pause()}>
-        <button className="pill" type="button" onClick={() => dialog.current?.close()}>Close <span aria-hidden="true">×</span></button>
-        {failed ? <p>Unable to play the tour. <a href={prologue.video}>Open video</a></p> : (
-          <video ref={video} src={prologue.video} poster={prologue.image} aria-label={prologue.alt} controls playsInline preload="none" onError={() => setFailed(true)} />
-        )}
-      </dialog>
     </section>
   );
 }

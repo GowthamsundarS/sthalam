@@ -22,6 +22,7 @@ export const prologue = {
   subtitleLine2: "and quiet prep suite in Vazhakkala, Kochi",
   tag: "6 AM TO 9 PM · LIGHTS & GEAR INCLUDED",
   video: "/media/Sthalam_hero.mp4",
+  videoMobile: "/media/hero-720.mp4",
   image: "/media/sthalam-hero-poster.jpg",
   alt: "Sthalam Studio Floors tour across the shooting floor and podcast studio",
 };

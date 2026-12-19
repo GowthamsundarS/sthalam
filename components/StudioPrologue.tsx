@@ -1,14 +1,27 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { prologue, site, studioSpaces } from "@/data/content";
 
 export function StudioPrologue() {
   const video = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState(prologue.video);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const floor = studioSpaces[0];
+
+  useEffect(() => {
+    const small = window.matchMedia("(max-width: 680px)");
+    const choose = () => {
+      setSrc(small.matches ? prologue.videoMobile : prologue.video);
+      setPlaying(false);
+      setFailed(false);
+    };
+    choose();
+    small.addEventListener("change", choose);
+    return () => small.removeEventListener("change", choose);
+  }, []);
 
   function playTour() {
     const player = video.current;
@@ -28,9 +41,6 @@ export function StudioPrologue() {
   return (
     <section id="hero" aria-labelledby="studio-name">
       <h1 id="studio-name" className="sr-only">{site.fullName} — Shooting floor and podcast studio in Kochi</h1>
-      <a href={site.mapHref} className="mobile-info" target="_blank" rel="noopener noreferrer">
-        {site.location} &nbsp; · &nbsp; {site.hours}
-      </a>
       <div className="logo-space" aria-hidden="true" />
       <button
         className={`tour${playing ? " is-playing" : ""}`}
@@ -42,7 +52,7 @@ export function StudioPrologue() {
         <video
           ref={video}
           className="tour-video"
-          src={prologue.video}
+          src={src}
           poster={prologue.image}
           aria-label={prologue.alt}
           playsInline

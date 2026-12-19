@@ -222,7 +222,7 @@ button {
 .pill:hover, .menu-toggle[aria-expanded='true'], .st-faq__cta:hover { background: var(--brand); border-color: var(--brand); color: var(--background); }
 .pill.solid { background: var(--brand); border-color: var(--brand); color: var(--background); }
 .pill.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--background); }
-.pill.menu-toggle, .pill.mobile-contact, .mobile-info { display: none; }
+.pill.menu-toggle, .pill.mobile-contact { display: none; }
 
 .location {
   text-transform: none;
@@ -273,8 +273,7 @@ button {
 }
 
 .pill.menu-toggle,
-.pill.mobile-contact,
-.mobile-info {
+.pill.mobile-contact {
   display: none;
 }
 
@@ -687,31 +686,21 @@ button {
 }
 
 @media (max-width: 680px) {
+  html, body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
   :root {
     --intro-height: clamp(270px, 36svh, 350px);
     --brand-width: clamp(176px, 52vw, 250px);
-  }
-
-  .mobile-info {
-    display: block;
-    position: absolute;
-    width: 100%;
-    top: 5px;
-    text-align: center;
-    font-size: 14px;
-  }
-
-  .masthead:not(.detail) {
-    top: max(0px, calc(26px - var(--scroll-top, 0px)));
-  }
-
-  .masthead.compact:not(.detail) {
-    top: 0;
-  }
-
-  .masthead {
-    height: 62px;
-    padding-inline: 10px;
   }
 
   .masthead nav {
@@ -758,6 +747,10 @@ button {
   .tour {
     --inset: 20px;
     aspect-ratio: .84;
+  }
+
+  .tour.is-playing .tour-video {
+    object-fit: contain;
   }
 
   .tour-prompt {

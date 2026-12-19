@@ -34,7 +34,6 @@ export function Chrome({ space }: { space?: string }) {
       const t = motion.matches ? Number(progress > 0.35) : progress;
       logo.style.transform = `translate(-50%, -50%) translateY(${distance * (1 - t)}px) scale(${1 - (1 - scale) * t})`;
       stage.style.setProperty("--expansion", String(t));
-      bar.style.setProperty("--scroll-top", `${Math.max(0, window.scrollY)}px`);
       bar.classList.toggle("compact", t === 1);
     };
     const measure = () => {

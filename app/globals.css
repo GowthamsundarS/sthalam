@@ -315,14 +315,22 @@ button {
   border-radius: var(--radius);
   color: var(--background);
   background: var(--ink);
-  clip-path: inset(0 calc((var(--inset) - var(--gutter)) * (1 - var(--expansion))) round var(--radius));
+  --edge: calc((var(--inset) - var(--gutter)) * (1 - var(--expansion)));
+  clip-path: inset(0 var(--edge) round var(--radius));
 }
 
-.tour:focus-visible {
+.tour-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+.tour-cover:focus-visible {
   outline: 0;
 }
 
-.tour:focus-visible .tour-prompt {
+.tour-cover:focus-visible .tour-prompt {
   outline: 2px solid currentColor;
   outline-offset: 8px;
 }
@@ -365,42 +373,23 @@ button {
   transform: scale(1.12);
 }
 
-html:has(dialog[open]) {
-  overflow: hidden;
+.tour video[hidden] {
+  display: none;
 }
 
-.tour-dialog {
-  padding: 0;
-  border: none;
-  width: min(94vw, 140svh);
-  max-width: 100%;
-  background: transparent;
-  color: var(--background);
+.tour video:not(:fullscreen) {
+  position: absolute;
+  inset: 0 var(--edge);
+  width: calc(100% - 2 * var(--edge));
+  height: 100%;
+  object-fit: cover;
 }
 
-.tour-dialog::backdrop {
-  background: color-mix(in srgb, var(--ink) 92%, transparent);
+.tour p {
+  margin-inline: auto;
 }
 
-.tour-dialog[open] {
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  gap: 12px;
-}
-
-.tour-dialog video {
-  width: 100%;
-  border-radius: 14px;
-  max-height: 78svh;
-}
-
-.tour-dialog button span {
-  font-size: 20px;
-  margin-left: 8px;
-}
-
-.tour-dialog a {
+.tour a {
   text-decoration: underline;
 }
 
@@ -782,8 +771,33 @@ html:has(dialog[open]) {
     font-size: 12px;
   }
 
+  .masthead::before {
+    content: none;
+  }
+
+  .masthead:not(.detail) {
+    --dock: 0;
+  }
+
+  .masthead-logo {
+    left: calc(50% + min(0px, 50% - 246px) * var(--dock, 1));
+  }
+
+  .pill.location,
   .chat {
+    display: inline-flex;
+    padding: 0;
     width: 38px;
+  }
+
+  .location svg {
+    width: 19px;
+    height: 19px;
+    margin: 0;
+  }
+
+  .location span {
+    display: none;
   }
 
   .tour {
@@ -884,9 +898,26 @@ html:has(dialog[open]) {
   }
 }
 
-@media (max-width: 415px) {
-  .compact .chat {
-    display: none;
+@media (max-width: 380px) {
+  .masthead {
+    padding-inline: 6px;
+  }
+
+  .pill.menu-toggle,
+  .pill.booking {
+    padding-inline: 7px;
+  }
+
+  .utilities {
+    gap: 3px;
+  }
+
+  .masthead-logo {
+    left: calc(50% - 56px * var(--dock, 1));
+  }
+
+  .masthead-logo::before {
+    inset-inline: -5%;
   }
 }
 

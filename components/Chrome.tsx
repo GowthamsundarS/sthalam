@@ -35,6 +35,7 @@ export function Chrome({ space }: { space?: string }) {
       logo.style.transform = `translate(-50%, -50%) translateY(${distance * (1 - t)}px) scale(${1 - (1 - scale) * t})`;
       stage.style.setProperty("--expansion", String(t));
       bar.style.setProperty("--scroll-top", `${Math.max(0, window.scrollY)}px`);
+      bar.style.setProperty("--dock", String(t));
       bar.classList.toggle("compact", t === 1);
     };
     const measure = () => {
@@ -91,11 +92,11 @@ export function Chrome({ space }: { space?: string }) {
         <Image src="/logo/sthalam-brand.svg" alt={site.fullName} width={820} height={470} unoptimized preload />
       </Link>
       <div className="utilities">
-        <a href={site.mapHref} className="pill location" target="_blank" rel="noopener noreferrer">
+        <a href={site.mapHref} className="pill location" target="_blank" rel="noopener noreferrer" aria-label={`Open ${site.location} in Google Maps`}>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
             <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.7" />
           </svg>
-          {site.location}
+          <span>{site.location}</span>
         </a>
         <a href={site.whatsappHref} className="pill chat" target="_blank" rel="noopener noreferrer" aria-label="Contact Sthalam on WhatsApp"><WhatsAppIcon /></a>
         <a className="pill booking" href={booking} target="_blank" rel="noopener noreferrer" aria-label={`Book ${space ?? "a studio"} on WhatsApp`}>

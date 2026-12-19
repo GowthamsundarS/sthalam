@@ -1,0 +1,56 @@
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight } from "next/font/google";
+import { site } from "@/data/content";
+import "./globals.css";
+
+const sans = Inter_Tight({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const title = "Sthalam Studio Floors | Photography & Podcast Studio in Kochi";
+
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  title,
+  description: site.description,
+  applicationName: site.fullName,
+  authors: [{ name: site.fullName }],
+  keywords: [
+    "studio floor Kochi",
+    "podcast studio Kochi",
+    "photography studio Vazhakkala",
+    "shooting floor rental Kerala",
+    "Sthalam Studio Floors",
+  ],
+  openGraph: {
+    title,
+    description: site.description,
+    type: "website",
+    locale: "en_IN",
+    siteName: site.fullName,
+  },
+  twitter: { card: "summary_large_image", title, description: site.description },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#ffffff",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${sans.variable} bg-background`} data-scroll-behavior="smooth">
+      <body className="font-sans">
+        <a className="skip" href="#main">Skip to content</a>
+        {children}
+      </body>
+    </html>
+  );
+}

@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { bookingHref, site } from "@/data/content";
 
 const links = [
@@ -77,26 +76,28 @@ export function Chrome({ space }: { space?: string }) {
 
   return (
     <header ref={header} className={`masthead${space ? " detail compact" : ""}`}>
-      <button type="button" ref={trigger} className="pill menu-toggle" aria-expanded={menuOpen} aria-controls="primary" onClick={() => setMenuOpen(!menuOpen)}>
-        {menuOpen ? "Close" : "Menu"}
+      <button
+        type="button"
+        ref={trigger}
+        className="pill menu-toggle"
+        aria-expanded={menuOpen}
+        aria-controls="primary"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+          {menuOpen ? <path d="M3.5 3.5 14.5 14.5M14.5 3.5 3.5 14.5" /> : <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" />}
+        </svg>
       </button>
       <nav aria-label="Main" id="primary" className={menuOpen ? "expanded" : ""}>
         {links.map(({ label, href }) => (
           <Link key={href} href={space ? `/${href}` : href} className="pill" onClick={() => setMenuOpen(false)}>{label}</Link>
         ))}
-        <a className="pill mobile-contact" href="#book" onClick={() => setMenuOpen(false)}>Contact</a>
       </nav>
       <Link href={space ? "/" : "#hero"} aria-label="Sthalam Studio Floors home" className="masthead-logo" onClick={() => setMenuOpen(false)}>
         <Image src="/logo/sthalam-brand.svg" alt={site.fullName} width={820} height={470} unoptimized preload />
       </Link>
       <div className="utilities">
-        <a href={site.mapHref} className="pill location" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.7" />
-          </svg>
-          {site.location}
-        </a>
-        <a href={site.whatsappHref} className="pill chat" target="_blank" rel="noopener noreferrer" aria-label="Contact Sthalam on WhatsApp"><WhatsAppIcon /></a>
         <a className="pill booking" href={booking} target="_blank" rel="noopener noreferrer" aria-label={`Book ${space ?? "a studio"} on WhatsApp`}>
           Book now
           <span aria-hidden="true">

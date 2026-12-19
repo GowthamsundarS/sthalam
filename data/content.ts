@@ -7,6 +7,7 @@ export const site = {
   hours: "6 AM to 9 PM",
   whatsappNumber: "+91 79072 46109",
   whatsappHref: "https://wa.me/917907246109",
+  instagramHref: "https://www.instagram.com/sthalamstudios/?hl=en",
   description:
     "A shooting floor and podcast studio in Vazhakkala, Kochi. Lights, backdrops, cameras and microphones included.",
 };

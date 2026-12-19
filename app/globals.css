@@ -151,12 +151,32 @@ button {
   pointer-events: auto;
 }
 
-.masthead nav,
 .utilities,
 .carousel-controls {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.masthead nav {
+  display: none;
+}
+
+.masthead nav.expanded {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  position: absolute;
+  top: 100%;
+  left: clamp(10px, 1.15vw, 24px);
+  width: 170px;
+  z-index: 2;
+}
+
+.expanded .pill {
+  min-height: 44px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / .05);
 }
 
 .masthead-logo {
@@ -194,8 +214,7 @@ button {
   transform: translate(-50%, -50%);
 }
 
-.pill,
-.st-faq__cta {
+.pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -213,40 +232,13 @@ button {
   text-transform: uppercase;
   transition: background .23s, border-color .23s, color .23s;
 }
-.location { text-transform: none; font-size: 14px; letter-spacing: 0; }
-.location svg, .st-faq__cta svg, .book-link svg { margin-right: 7px; }
-.chat { padding: 0; width: 42px; }
-.chat svg, .book-link svg, .st-faq__cta svg { width: 20px; height: 20px; }
+.pill.menu-toggle { width: 42px; padding: 0; }
+.book-link svg { margin-right: 7px; width: 20px; height: 20px; }
 .booking { padding-right: 13px; }
 .booking span { margin-left: 12px; border-left: 1px solid var(--rule); padding-left: 11px; font: 18px/1 Arial, sans-serif; }
-.pill:hover, .menu-toggle[aria-expanded='true'], .st-faq__cta:hover { background: var(--brand); border-color: var(--brand); color: var(--background); }
+.pill:hover, .menu-toggle[aria-expanded='true'] { background: var(--brand); border-color: var(--brand); color: var(--background); }
 .pill.solid { background: var(--brand); border-color: var(--brand); color: var(--background); }
 .pill.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--background); }
-.pill.menu-toggle, .pill.mobile-contact { display: none; }
-
-.location {
-  text-transform: none;
-  font-size: 14px;
-  letter-spacing: 0;
-}
-
-.location svg,
-.st-faq__cta svg,
-.book-link svg {
-  margin-right: 7px;
-}
-
-.chat {
-  padding: 0;
-  width: 42px;
-}
-
-.chat svg,
-.book-link svg,
-.st-faq__cta svg {
-  width: 20px;
-  height: 20px;
-}
 
 .booking {
   padding-right: 13px;
@@ -261,7 +253,6 @@ button {
 
 .pill:hover,
 .menu-toggle[aria-expanded='true'],
-.st-faq__cta:hover,
 .pill.solid {
   background: var(--ink);
   color: var(--background);
@@ -270,11 +261,6 @@ button {
 .pill.solid:hover {
   background: var(--muted);
   color: var(--background);
-}
-
-.pill.menu-toggle,
-.pill.mobile-contact {
-  display: none;
 }
 
 #hero {
@@ -414,7 +400,7 @@ button {
 .contact h2 { font-size: clamp(46px, 7.8vw, 160px); letter-spacing: -.05em; font-weight: 300; }
 .book-link { margin-block: 28px 20px; min-height: 48px; padding-inline: 23px; }
 .contact-copy { font-size: 16px; }
-.contact-copy button { text-decoration: underline; text-underline-offset: 3px; }
+.contact-copy .contact-social { text-decoration: underline; text-underline-offset: 3px; }
 .footer-logo { display: block; width: clamp(145px, 16vw, 340px); margin: clamp(50px, 6vw, 110px) auto; }
 .footer-line { display: flex; justify-content: space-between; font-size: 15px; flex-wrap: wrap; }
 .footer-line a:hover, .all-spaces:hover { text-decoration: underline; }
@@ -477,10 +463,6 @@ button {
   margin-block: 22px;
   max-width: 40ch;
   font-size: clamp(17px, 1.4vw, 25px);
-}
-
-.st-faq__cta {
-  min-height: 46px;
 }
 
 .st-faq__item {
@@ -562,7 +544,7 @@ button {
   font-size: 16px;
 }
 
-.contact-copy button {
+.contact-copy .contact-social {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -655,10 +637,6 @@ button {
 }
 
 @media (max-width: 880px) {
-  .pill.location {
-    display: none;
-  }
-
   .tour {
     aspect-ratio: 1.8;
   }
@@ -703,30 +681,6 @@ button {
     --brand-width: clamp(176px, 52vw, 250px);
   }
 
-  .masthead nav {
-    display: none;
-  }
-
-  .masthead nav.expanded {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    align-items: stretch;
-    width: 170px;
-    z-index: 2;
-  }
-
-  .expanded .pill {
-    min-height: 44px;
-    box-shadow: 0 2px 12px rgb(0 0 0 / .05);
-  }
-
-  .pill.menu-toggle,
-  .pill.mobile-contact {
-    display: inline-flex;
-  }
-
   .pill.booking {
     padding-inline: 13px;
   }
@@ -738,10 +692,6 @@ button {
   .masthead .pill {
     min-height: 38px;
     font-size: 12px;
-  }
-
-  .chat {
-    width: 38px;
   }
 
   .tour {
@@ -839,12 +789,6 @@ button {
 
   .space-info {
     margin: 42px 0;
-  }
-}
-
-@media (max-width: 415px) {
-  .compact .chat {
-    display: none;
   }
 }
 

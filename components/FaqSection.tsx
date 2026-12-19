@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
-import { faqs, site } from "@/data/content";
+import { faqs } from "@/data/content";
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -16,16 +15,6 @@ export function FaqSection() {
             {faqs.heading}
           </h2>
           <p className="st-faq__lead">{faqs.intro}</p>
-
-          <a
-            href={site.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="st-faq__cta"
-          >
-            <WhatsAppIcon />
-            <span>Ask on WhatsApp</span>
-          </a>
         </div>
 
         <div className="st-faq__list">

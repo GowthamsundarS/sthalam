@@ -1,24 +1,10 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { bookingHref, closing, site } from "@/data/content";
 
 export function ClosingPlate({ space }: { space?: string }) {
-  const [copyLabel, setCopyLabel] = useState("Copy number");
   const booking = bookingHref(space);
-
-  async function copyNumber() {
-    try {
-      await navigator.clipboard.writeText(site.whatsappNumber);
-      setCopyLabel("Copied");
-    } catch {
-      setCopyLabel("Select the number to copy");
-    }
-    setTimeout(() => setCopyLabel("Copy number"), 3000);
-  }
 
   return (
     <footer id="book" className="contact">
@@ -28,7 +14,7 @@ export function ClosingPlate({ space }: { space?: string }) {
       </a>
       <p className="contact-copy">
         <a href={`tel:${site.whatsappNumber.replaceAll(" ", "")}`}>{site.whatsappNumber}</a>
-        {" · "}<button onClick={copyNumber} aria-live="polite" type="button">{copyLabel}</button>
+        {" · "}<a className="contact-social" href={site.instagramHref} target="_blank" rel="noopener noreferrer">Instagram</a>
       </p>
       <Link className="footer-logo" href={space ? "/" : "#hero"}>
         <Image src="/logo/sthalam-brand.svg" alt="Sthalam Studio Floors home" width={820} height={470} unoptimized />

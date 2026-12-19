@@ -6,13 +6,18 @@ import { prologue, site, studioSpaces } from "@/data/content";
 
 export function StudioPrologue() {
   const video = useRef<HTMLVideoElement>(null);
-  const [tour, setTour] = useState<"cover" | "playing" | "failed">("cover");
+  const [tour, setTour] = useState<"cover" | "playing" | "paused" | "failed">("cover");
   const floor = studioSpaces[0];
 
-  function playTour() {
-    setTour("playing");
-    void video.current?.play().catch(() => {
-      if (video.current?.error) setTour("failed");
+  function toggleTour() {
+    const player = video.current;
+    if (!player) return;
+    if (!player.paused) {
+      player.pause();
+      return;
+    }
+    void player.play().catch(() => {
+      if (player.error) setTour("failed");
     });
   }
 
@@ -24,23 +29,26 @@ export function StudioPrologue() {
       <div className="tour">
         <video
           ref={video}
-          hidden={tour !== "playing"}
+          hidden={tour === "cover" || tour === "failed"}
           src={prologue.video}
           poster={prologue.image}
           aria-label={prologue.alt}
-          controls
           playsInline
           preload="none"
+          onPlay={() => setTour("playing")}
+          onPause={() => setTour("paused")}
           onEnded={() => setTour("cover")}
           onError={() => setTour("failed")}
         />
-        {tour === "cover" && (
-          <button className="tour-cover" type="button" onClick={playTour} aria-label="Play studio tour">
-            <Image src={floor.coverImage} alt={floor.coverAlt} fill preload sizes="100vw" quality={85} />
-            <span className="tour-prompt">
-              <span className="play-icon" aria-hidden="true" />
-              Studio tour
-            </span>
+        {tour !== "failed" && (
+          <button className="tour-cover" type="button" onClick={toggleTour} aria-label={tour === "playing" ? "Pause studio tour" : "Play studio tour"}>
+            {tour === "cover" && <Image src={floor.coverImage} alt={floor.coverAlt} fill preload sizes="100vw" quality={85} />}
+            {tour !== "playing" && (
+              <span className="tour-prompt">
+                <span className="play-icon" aria-hidden="true" />
+                Studio tour
+              </span>
+            )}
           </button>
         )}
         {tour === "failed" && <p role="alert">Unable to play the tour. <a href={prologue.video}>Open video</a></p>}

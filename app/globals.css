@@ -151,7 +151,7 @@ button {
   pointer-events: auto;
 }
 
-.masthead::before {
+.masthead.detail::before {
   content: '';
   position: absolute;
   inset: 0 0 -12px;
@@ -330,6 +330,13 @@ button {
   outline: 0;
 }
 
+.tour-cover:empty:focus-visible {
+  inset-inline: var(--edge);
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  border-radius: var(--radius);
+}
+
 .tour-cover:focus-visible .tour-prompt {
   outline: 2px solid currentColor;
   outline-offset: 8px;
@@ -403,6 +410,10 @@ button {
   letter-spacing: -.027em;
   font-weight: 300;
 }
+section#about > p > span {
+  background: transparent;
+}
+
 .intro span, .eyebrow, .st-faq__eyebrow, .st-faq__answer, .st-faq__lead, .space-info p, .contact-copy { color: var(--muted); }
 .eyebrow, .st-faq__eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .035em; }
 .space-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5vw; margin-inline: var(--gutter); }
@@ -771,7 +782,7 @@ button {
     font-size: 12px;
   }
 
-  .masthead::before {
+  .masthead.detail::before {
     content: none;
   }
 

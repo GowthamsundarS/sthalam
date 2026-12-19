@@ -24,7 +24,6 @@ export function StudioPrologue() {
   return (
     <section id="hero" aria-labelledby="studio-name">
       <h1 id="studio-name" className="sr-only">{site.fullName} — Shooting floor and podcast studio in Kochi</h1>
-      <span className="mobile-info">{site.hours}</span>
       <div className="logo-space" aria-hidden="true" />
       <div className="tour">
         <video

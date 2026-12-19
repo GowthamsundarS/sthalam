@@ -749,6 +749,10 @@ button {
     aspect-ratio: .84;
   }
 
+  .tour.is-playing {
+    aspect-ratio: 16 / 9;
+  }
+
   .tour.is-playing .tour-video {
     object-fit: contain;
   }

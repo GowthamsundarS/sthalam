@@ -151,7 +151,7 @@ button {
   pointer-events: auto;
 }
 
-.masthead::before {
+.masthead.detail::before {
   content: '';
   position: absolute;
   inset: 0 0 -12px;
@@ -165,6 +165,10 @@ button {
 
 .masthead.compact::before {
   opacity: 1;
+}
+
+.quick-links {
+  display: contents;
 }
 
 .masthead nav,
@@ -315,14 +319,29 @@ button {
   border-radius: var(--radius);
   color: var(--background);
   background: var(--ink);
-  clip-path: inset(0 calc((var(--inset) - var(--gutter)) * (1 - var(--expansion))) round var(--radius));
+  --edge: calc((var(--inset) - var(--gutter)) * (1 - var(--expansion)));
+  clip-path: inset(0 var(--edge) round var(--radius));
 }
 
-.tour:focus-visible {
+.tour-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+}
+
+.tour-cover:focus-visible {
   outline: 0;
 }
 
-.tour:focus-visible .tour-prompt {
+.tour-cover:empty:focus-visible {
+  inset-inline: var(--edge);
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  border-radius: var(--radius);
+}
+
+.tour-cover:focus-visible .tour-prompt {
   outline: 2px solid currentColor;
   outline-offset: 8px;
 }
@@ -365,42 +384,23 @@ button {
   transform: scale(1.12);
 }
 
-html:has(dialog[open]) {
-  overflow: hidden;
+.tour video[hidden] {
+  display: none;
 }
 
-.tour-dialog {
-  padding: 0;
-  border: none;
-  width: min(94vw, 140svh);
-  max-width: 100%;
-  background: transparent;
-  color: var(--background);
+.tour video:not(:fullscreen) {
+  position: absolute;
+  inset: 0 var(--edge);
+  width: calc(100% - 2 * var(--edge));
+  height: 100%;
+  object-fit: cover;
 }
 
-.tour-dialog::backdrop {
-  background: color-mix(in srgb, var(--ink) 92%, transparent);
+.tour p {
+  margin-inline: auto;
 }
 
-.tour-dialog[open] {
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  gap: 12px;
-}
-
-.tour-dialog video {
-  width: 100%;
-  border-radius: 14px;
-  max-height: 78svh;
-}
-
-.tour-dialog button span {
-  font-size: 20px;
-  margin-left: 8px;
-}
-
-.tour-dialog a {
+.tour a {
   text-decoration: underline;
 }
 
@@ -414,6 +414,10 @@ html:has(dialog[open]) {
   letter-spacing: -.027em;
   font-weight: 300;
 }
+section#about > p > span {
+  background: transparent;
+}
+
 .intro span, .eyebrow, .st-faq__eyebrow, .st-faq__answer, .st-faq__lead, .space-info p, .contact-copy { color: var(--muted); }
 .eyebrow, .st-faq__eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .035em; }
 .space-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5vw; margin-inline: var(--gutter); }
@@ -723,26 +727,69 @@ html:has(dialog[open]) {
     --brand-width: clamp(176px, 52vw, 250px);
   }
 
-  .mobile-info {
-    display: block;
-    position: absolute;
-    width: 100%;
-    top: 5px;
-    text-align: center;
-    font-size: 14px;
-  }
-
-  .masthead:not(.detail) {
-    top: max(0px, calc(26px - var(--scroll-top, 0px)));
-  }
-
-  .masthead.compact:not(.detail) {
-    top: 0;
-  }
-
   .masthead {
-    height: 62px;
-    padding-inline: 10px;
+    --tap: clamp(38px, 11vw, 44px);
+    --dock: 0;
+    height: 72px;
+    padding-inline: clamp(8px, 15vw - 44px, 20px);
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .masthead.detail {
+    --dock: 1;
+  }
+
+  .masthead.detail::before {
+    content: none;
+  }
+
+  .masthead-logo {
+    left: calc(50% + 8px * var(--dock));
+  }
+
+  .masthead-logo::before {
+    inset: 2% -6%;
+    background: var(--background);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .masthead :focus-visible {
+    outline-color: var(--brand);
+  }
+
+  .masthead .pill {
+    min-height: var(--tap);
+    font-size: 14px;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .pill.menu-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    flex: 0 0 var(--tap);
+    padding: 0;
+    gap: 5px;
+  }
+
+  .menu-toggle::before,
+  .menu-toggle::after {
+    content: '';
+    width: 18px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .2s var(--ease);
+  }
+
+  .menu-toggle[aria-expanded='true']::before {
+    transform: translateY(3.25px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded='true']::after {
+    transform: translateY(-3.25px) rotate(-45deg);
   }
 
   .masthead nav {
@@ -753,37 +800,104 @@ html:has(dialog[open]) {
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 100%;
+    top: calc(50% + var(--tap) / 2 + 8px);
     align-items: stretch;
-    width: 170px;
+    width: 184px;
+    padding: 6px;
+    gap: 0;
+    border: 1px solid var(--rule);
+    border-radius: 22px;
+    background: var(--background);
+    color: var(--ink);
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--ink) 12%, transparent);
     z-index: 2;
   }
 
-  .expanded .pill {
+  .masthead nav .pill {
+    display: flex;
+    justify-content: flex-start;
     min-height: 44px;
-    box-shadow: 0 2px 12px rgb(0 0 0 / .05);
+    border: none;
+    border-radius: 16px;
+    backdrop-filter: none;
   }
 
-  .pill.menu-toggle,
-  .pill.mobile-contact {
+  .masthead nav .pill:not(:hover) {
+    background: transparent;
+    color: var(--ink);
+  }
+
+  .utilities {
+    flex: 1;
+    gap: 0;
+    pointer-events: none;
+  }
+
+  .utilities a {
+    pointer-events: auto;
+  }
+
+  .quick-links {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(var(--rule), var(--rule)) center / 1px 42% no-repeat, var(--background-gradient);
+    color: var(--ink);
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+
+  .pill.location,
+  .pill.chat {
     display: inline-flex;
+    padding: 0;
+    width: var(--tap);
+    border: none;
+    backdrop-filter: none;
   }
 
-  .pill.booking {
-    padding-inline: 13px;
+  .quick-links .pill:not(:hover) {
+    background: transparent;
+    color: var(--ink);
   }
 
-  .booking span {
+  .location svg {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+  }
+
+  .location span {
     display: none;
   }
 
-  .masthead .pill {
-    min-height: 38px;
-    font-size: 12px;
+  .mobile-info {
+    display: block;
+    flex: 1;
+    text-align: center;
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--muted);
+    opacity: clamp(0, 1 - var(--dock) * 3, 1);
   }
 
-  .chat {
-    width: 38px;
+  .pill.booking {
+    margin-left: auto;
+    width: calc(3 * var(--tap) - 8px);
+    padding: 0;
+    background: var(--brand);
+    color: var(--background);
+    font-weight: 500;
+  }
+
+  .pill.booking:hover {
+    background: var(--ink);
+    color: var(--background);
+  }
+
+  .booking span {
+    margin-left: 8px;
+    padding: 0;
+    border: none;
   }
 
   .tour {
@@ -884,9 +998,21 @@ html:has(dialog[open]) {
   }
 }
 
-@media (max-width: 415px) {
-  .compact .chat {
+@media (max-width: 359px) {
+  .pill.booking {
+    width: 90px;
+  }
+
+  .booking span {
     display: none;
+  }
+
+  .masthead-logo {
+    left: calc(50% + 16px * var(--dock));
+  }
+
+  .masthead-logo::before {
+    inset-inline: -1%;
   }
 }
 

@@ -1,4 +1,5 @@
 "use client";
+// use this wisely
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";

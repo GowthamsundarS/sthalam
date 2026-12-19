@@ -4,6 +4,18 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
+  allowedDevOrigins: [
+    "127.0.0.1",
+    "172.*.*.*",
+    "192.168.*.*",
+    "10.*.*.*",
+    "*.local",
+    "*.ngrok-free.dev",
+    "*.ngrok-free.app",
+    "*.ngrok.app",
+    "*.ngrok.io",
+    "*.trycloudflare.com",
+  ],
   images: { qualities: [75, 85] },
   async headers() {
     return [{

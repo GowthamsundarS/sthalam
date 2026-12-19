@@ -746,25 +746,17 @@ button {
 
   .tour {
     --inset: 20px;
-    aspect-ratio: .84;
-  }
-
-  .tour.is-playing {
     aspect-ratio: 16 / 9;
-  }
-
-  .tour.is-playing .tour-video {
-    object-fit: contain;
   }
 
   .tour-prompt {
     left: 0;
-    margin: auto auto 26px;
-    font-size: 21px;
+    margin: auto auto 16px;
+    font-size: 16px;
     background: rgb(0 0 0 / .48);
     backdrop-filter: blur(16px);
     border-radius: 100px;
-    padding: 6px 18px 6px 6px;
+    padding: 5px 15px 5px 5px;
   }
 
   .intro {

@@ -393,7 +393,12 @@ button {
 }
 
 .set-stage img {
+  opacity: 0;
   transition: opacity .5s ease;
+}
+
+.set-stage img[data-active='true'] {
+  opacity: 1;
 }
 
 .contact { background: var(--surface-gradient); color: var(--ink); margin: var(--gutter); border-radius: var(--radius); border: 1px solid color-mix(in srgb, var(--brand) 10%, transparent); text-align: center; padding: clamp(56px, 7vw, 142px) 4% 28px; }

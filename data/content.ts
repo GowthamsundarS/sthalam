@@ -194,6 +194,18 @@ export const studioSpaces: StudioSpace[] = [
         subtitle: "BLACKED-OUT STAGE, OVERHEAD GRID & STROBES",
         alt: "Shooting Sthalam blacked-out floor with yellow cyclorama backdrop and overhead grid lighting",
       },
+      {
+        src: "/media/spaces/shooting/shooting-white-01.jpg",
+        title: "White Cyclorama",
+        subtitle: "SEAMLESS WHITE SWEEP, SOFTBOX LIGHTING & ACCENT CHAIR",
+        alt: "Shooting Sthalam white cyclorama sweep with a mauve accent chair centered under mounted softboxes",
+      },
+      {
+        src: "/media/spaces/shooting/shooting-white-02.jpg",
+        title: "White Cyclorama · Stage View",
+        subtitle: "FULL SEAMLESS WHITE SWEEP WITH GREEN RUG & WIDE LIGHTING",
+        alt: "Wide view of the Shooting Sthalam white cyclorama stage with a mauve armchair, softboxes, umbrella light and green rug",
+      },
     ],
   },
   {
@@ -220,10 +232,46 @@ export const studioSpaces: StudioSpace[] = [
         alt: "Podcast Sthalam terracotta ribbed arch set with twin armchairs",
       },
       {
+        src: "/media/spaces/podcast/terracotta-lounge-01.jpg",
+        title: "Terracotta Lounge",
+        subtitle: "PLUM ARMCHAIRS, TRIPOD LAMPS & GREEN LEAF BACKDROP",
+        alt: "Podcast Sthalam warm lounge set with two plum armchairs, tripod lamps, boom microphones and a tall green plant on white",
+      },
+      {
+        src: "/media/spaces/podcast/terracotta-lounge-02.jpg",
+        title: "Terracotta Lounge · Reading Corner",
+        subtitle: "FLORAL FLOOR LAMP, ROUND TABLE & PLUM ARMCHAIRS",
+        alt: "Podcast Sthalam lounge set with plum armchairs, floral ceramic floor lamp, round side table and bookshelf",
+      },
+      {
+        src: "/media/spaces/podcast/terracotta-lounge-03.jpg",
+        title: "Terracotta Lounge · Olive Wall",
+        subtitle: "WARM OLIVE WALL, CARVED LAMPS & FRAMED PRINTS",
+        alt: "Warm podcast lounge with plum armchairs against an olive wall, carved wooden lamps and framed prints",
+      },
+      {
         src: "/media/spaces/podcast/podcast-02.jpg",
         title: "Noir & Crimson",
         subtitle: "BLACK ARCH, CYAN LIGHT & CRIMSON DRAPES",
         alt: "A black arch outlined in cyan with crimson drapes and two brown armchairs",
+      },
+      {
+        src: "/media/spaces/podcast/noir-roundtable-01.jpg",
+        title: "Crimson Roundtable",
+        subtitle: "RED DRAPES, ROUND TIMBER TABLE & FOUR PODMICS",
+        alt: "Podcast Sthalam crimson curtain roundtable set with four microphone stands, tufted chairs and warm lamps",
+      },
+      {
+        src: "/media/spaces/podcast/noir-roundtable-02.jpg",
+        title: "Crimson & Dusk Drapes",
+        subtitle: "LAYERED RED AND DEEP TEAL DRAPERY ROUNDTABLE",
+        alt: "Round wooden podcast table with four microphones in front of layered red and deep teal curtains",
+      },
+      {
+        src: "/media/spaces/podcast/noir-mic-detail.jpg",
+        title: "Broadcast Detail",
+        subtitle: "RODE PODMICS ON THE DARK ROUNDTABLE SET",
+        alt: "Close-up of broadcast podcast microphones on the wooden roundtable against a dark studio backdrop",
       },
       {
         src: "/media/spaces/podcast/podcast-03.jpg",

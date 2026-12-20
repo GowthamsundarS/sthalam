@@ -26,6 +26,8 @@ export const prologue = {
   videoMobile: "/media/hero-720.mp4",
   image: "/media/sthalam-hero-poster.jpg",
   alt: "Sthalam Studio Floors tour across the shooting floor and podcast studio",
+  thumb: "/media/spaces/shooting/shooting-white-02.jpg",
+  thumbAlt: "Sthalam Studio Floors white cyclorama stage with overhead softboxes and an accent chair",
 };
 
 export type RoomCategory = "all" | "floor" | "podcast" | "prep";

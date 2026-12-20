@@ -2,14 +2,13 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { prologue, site, studioSpaces } from "@/data/content";
+import { prologue, site } from "@/data/content";
 
 export function StudioPrologue() {
   const video = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState(prologue.video);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
-  const floor = studioSpaces[0];
 
   useEffect(() => {
     const small = window.matchMedia("(max-width: 680px)");
@@ -48,7 +47,7 @@ export function StudioPrologue() {
         onClick={playTour}
         aria-label={playing ? "Pause studio tour" : failed ? "Studio tour unavailable" : "Play studio tour"}
       >
-        <Image src={floor.coverImage} alt={floor.coverAlt} fill preload sizes="100vw" quality={85} />
+        <Image src={prologue.thumb} alt={prologue.thumbAlt} fill preload sizes="100vw" quality={85} />
         <video
           ref={video}
           className="tour-video"

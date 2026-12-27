@@ -112,11 +112,20 @@ export default function StaggeredMenu({
         </div>
         <div id="staggered-menu-panel" className="sm-panel" style={{ transitionDelay: open ? "0.08s" : "0s" }}>
           <div className="sm-panel-inner">
-            {logoUrl ? (
-              <div className="sm-logo">
-                <Image src={logoUrl} alt="Sthalam Studio Floors" width={260} height={150} unoptimized />
-              </div>
-            ) : null}
+            <div className="sm-panel-top">
+              <Link href="/" className="sm-back" aria-label="Back to home" onClick={close}>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M19 12H5" />
+                  <path d="m12 19-7-7 7-7" />
+                </svg>
+                <span>Back to home</span>
+              </Link>
+              {logoUrl ? (
+                <div className="sm-logo">
+                  <Image src={logoUrl} alt="Sthalam Studio Floors" width={260} height={150} unoptimized />
+                </div>
+              ) : null}
+            </div>
             <nav className="sm-nav" aria-label="Main menu">
               <ul className="sm-list">
                 {items.map((item, i) => {

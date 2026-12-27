@@ -1335,6 +1335,46 @@ button {
   overflow-y: auto;
 }
 
+.sm-panel-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sm-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 9px 16px 9px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .32);
+  background: rgba(255, 255, 255, .1);
+  color: #ffffff;
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.sm-back svg {
+  transition: transform .2s ease;
+}
+
+.sm-back:hover,
+.sm-back:focus-visible {
+  background: rgba(255, 255, 255, .2);
+  border-color: rgba(255, 255, 255, .55);
+}
+
+.sm-back:hover svg,
+.sm-back:focus-visible svg {
+  transform: translateX(-3px);
+}
+
 .sm-logo {
   margin-bottom: 28px;
   width: min(220px, 72%);

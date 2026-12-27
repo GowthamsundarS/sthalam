@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AnimatedContent from "@/components/AnimatedContent";
 import { site } from "@/data/content";
 
 const reasons = [
@@ -23,28 +24,32 @@ export function WhySthalam() {
   return (
     <section id="about" className="why" aria-labelledby="why-title">
       <div className="why__inner">
-        <div className="why__intro">
-          <p className="eyebrow">Why Sthalam</p>
-          <h2 id="why-title">Built for the way you create.</h2>
-          <p className="why__lead">
-            A dedicated shooting floor, podcast studio, and prep suite in {site.location} — designed so your crew
-            arrives, lights up, and gets straight to the work.
-          </p>
-          <Link className="pill why__link" href="#story">
-            Explore our spaces <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-        <ol className="why__list">
-          {reasons.map((reason) => (
-            <li key={reason.number} className="why__item">
-              <span className="why__number">{reason.number}</span>
-              <div className="why__copy">
-                <h3>{reason.title}</h3>
-                <p>{reason.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <AnimatedContent distance={70} duration={0.8} ease="power3.out" stagger={0.08} threshold={0.15}>
+          <div className="why__intro">
+            <p className="eyebrow">Why Sthalam</p>
+            <h2 id="why-title">Built for the way you create.</h2>
+            <p className="why__lead">
+              A dedicated shooting floor, podcast studio, and prep suite in {site.location} — designed so your crew
+              arrives, lights up, and gets straight to the work.
+            </p>
+            <Link className="pill why__link" href="#story">
+              Explore our spaces <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        </AnimatedContent>
+        <AnimatedContent distance={60} duration={0.8} ease="power3.out" stagger={0.1} threshold={0.1}>
+          <ol className="why__list">
+            {reasons.map((reason) => (
+              <li key={reason.number} className="why__item">
+                <span className="why__number">{reason.number}</span>
+                <div className="why__copy">
+                  <h3>{reason.title}</h3>
+                  <p>{reason.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </AnimatedContent>
       </div>
     </section>
   );

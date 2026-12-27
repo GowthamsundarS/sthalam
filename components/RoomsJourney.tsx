@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import AnimatedContent from "@/components/AnimatedContent";
 import { ExploreSection } from "@/components/ExploreSection";
 import { studioSpaces } from "@/data/content";
 
@@ -38,20 +39,24 @@ export function RoomsJourney() {
     <>
       <ExploreSection />
       <section className="sets" aria-label="Sthalam studio gallery" aria-roledescription="carousel">
-        <div className="sets-caption">
-          <p className="eyebrow">Sthalam Gallery</p>
-          <h2>One studio, three sets</h2>
-        </div>
-        <div
-          className="set-stage"
-          onPointerDown={onPointerDown}
-          onPointerUp={onPointerUp}
-          onPointerCancel={() => { startX.current = null; }}
-        >
-          {sets.map((set, i) => (
-            <Image key={set.src} src={set.src} alt={set.alt} aria-hidden={i !== index} data-active={i === index} fill sizes="100vw" draggable={false} />
-          ))}
-        </div>
+        <AnimatedContent distance={60} duration={0.8} ease="power3.out" stagger={0.08} threshold={0.15}>
+          <div className="sets-caption">
+            <p className="eyebrow">Sthalam Gallery</p>
+            <h2>One studio, three sets</h2>
+          </div>
+        </AnimatedContent>
+        <AnimatedContent distance={80} duration={0.9} ease="power3.out" threshold={0.1}>
+          <div
+            className="set-stage"
+            onPointerDown={onPointerDown}
+            onPointerUp={onPointerUp}
+            onPointerCancel={() => { startX.current = null; }}
+          >
+            {sets.map((set, i) => (
+              <Image key={set.src} src={set.src} alt={set.alt} aria-hidden={i !== index} data-active={i === index} fill sizes="100vw" draggable={false} />
+            ))}
+          </div>
+        </AnimatedContent>
       </section>
     </>
   );

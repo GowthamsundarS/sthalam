@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import AnimatedContent from "@/components/AnimatedContent";
 import { faqs } from "@/data/content";
 
 export function FaqSection() {
@@ -9,16 +10,19 @@ export function FaqSection() {
   return (
     <section id="faq" className="st-faq" data-theme="light" aria-labelledby="faq-title">
       <div className="st-faq__inner">
-        <div className="st-faq__intro">
-          <p className="st-faq__eyebrow">{faqs.eyebrow}</p>
-          <h2 id="faq-title" className="st-faq__title">
-            {faqs.heading}
-          </h2>
-          <p className="st-faq__lead">{faqs.intro}</p>
-        </div>
+        <AnimatedContent distance={70} duration={0.8} ease="power3.out" stagger={0.08} threshold={0.15}>
+          <div className="st-faq__intro">
+            <p className="st-faq__eyebrow">{faqs.eyebrow}</p>
+            <h2 id="faq-title" className="st-faq__title">
+              {faqs.heading}
+            </h2>
+            <p className="st-faq__lead">{faqs.intro}</p>
+          </div>
+        </AnimatedContent>
 
-        <div className="st-faq__list">
-          {faqs.items.map((item, idx) => {
+        <AnimatedContent distance={50} duration={0.75} ease="power3.out" stagger={0.05} threshold={0.08}>
+          <div className="st-faq__list">
+            {faqs.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `faq-panel-${item.id}`;
             const buttonId = `faq-btn-${item.id}`;
@@ -53,7 +57,8 @@ export function FaqSection() {
               </div>
             );
           })}
-        </div>
+          </div>
+        </AnimatedContent>
       </div>
     </section>
   );

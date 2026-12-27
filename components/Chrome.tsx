@@ -2,20 +2,30 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
+import StaggeredMenu from "@/components/StaggeredMenu";
 import { bookingHref, site } from "@/data/content";
 
 const links = [
-  { label: "Spaces", href: "#story" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home", ariaLabel: "Go to home page", link: "/" },
+  { label: "Spaces", ariaLabel: "Go to spaces", link: "#story" },
+  { label: "About", ariaLabel: "Learn about Sthalam", link: "#about" },
+  { label: "FAQ", ariaLabel: "View frequently asked questions", link: "#faq" },
+  { label: "Contact", ariaLabel: "Book on WhatsApp", link: bookingHref() },
+];
+
+const socialItems = [
+  { label: "Instagram", link: site.instagramHref },
+  { label: "WhatsApp", link: bookingHref() },
 ];
 
 export function Chrome({ space }: { space?: string }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
   const booking = bookingHref(space);
+  const menuItems = links.map((l) => ({
+    ...l,
+    link: l.link === "/" ? "/" : space ? `/${l.link}` : l.link,
+  }));
 
   useEffect(() => {
     const bar = header.current;
@@ -53,48 +63,24 @@ export function Chrome({ space }: { space?: string }) {
     };
   }, [space]);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const closeOnOutside = (e: Event) => {
-      if (!header.current?.contains(e.target as Node)) setMenuOpen(false);
-    };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-        trigger.current?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", closeOnOutside);
-    document.addEventListener("focusin", closeOnOutside);
-    document.addEventListener("keydown", escape);
-    return () => {
-      document.removeEventListener("pointerdown", closeOnOutside);
-      document.removeEventListener("focusin", closeOnOutside);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [menuOpen]);
-
   return (
     <header ref={header} className={`masthead${space ? " detail compact" : ""}`}>
-      <button
-        type="button"
-        ref={trigger}
-        className="pill menu-toggle"
-        aria-expanded={menuOpen}
-        aria-controls="primary"
-        aria-label={menuOpen ? "Close menu" : "Open menu"}
-        onClick={() => setMenuOpen(!menuOpen)}
-      >
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
-          {menuOpen ? <path d="M3.5 3.5 14.5 14.5M14.5 3.5 3.5 14.5" /> : <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" />}
-        </svg>
-      </button>
-      <nav aria-label="Main" id="primary" className={menuOpen ? "expanded" : ""}>
-        {links.map(({ label, href }) => (
-          <Link key={href} href={space ? `/${href}` : href} className="pill" onClick={() => setMenuOpen(false)}>{label}</Link>
-        ))}
-      </nav>
-      <Link href={space ? "/" : "#hero"} aria-label="Sthalam Studio Floors home" className="masthead-logo" onClick={() => setMenuOpen(false)}>
+      <div className="masthead-menu">
+        <StaggeredMenu
+          position="left"
+          items={menuItems}
+          socialItems={socialItems}
+          displaySocials={true}
+          displayItemNumbering={true}
+          menuButtonColor="#ffffff"
+          openMenuButtonColor="#ffffff"
+          changeMenuColorOnOpen={true}
+          colors={["#0a3f52", "#125e78"]}
+          logoUrl="/logo/sthalam-menu-logo-transparent.png"
+          accentColor="#ffffff"
+        />
+      </div>
+      <Link href={space ? "/" : "#hero"} aria-label="Sthalam Studio Floors home" className="masthead-logo">
         <Image src="/logo/sthalam-on-brand.svg" alt={site.fullName} width={820} height={470} unoptimized preload />
       </Link>
       <div className="utilities">
